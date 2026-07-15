@@ -138,6 +138,17 @@ function Calculator() {
     );
   };
 
+  const percentage = () => {
+    const num = parseFloat(currentInput);
+    if (isNaN(num)) return;
+    if (operator && previousInput !== "") {
+      const base = parseFloat(previousInput);
+      setCurrentInput(formatResult(base * num / 100));
+    } else {
+      setCurrentInput(formatResult(num / 100));
+    }
+  };
+
   const backspace = () => {
     if (currentInput.length === 1 || currentInput === "0.") {
       setCurrentInput("0");
@@ -153,6 +164,7 @@ function Calculator() {
     reset,
     selectOperator,
     evaluate,
+    percentage,
     backspace,
   };
 
@@ -178,6 +190,8 @@ function Calculator() {
         a.backspace();
       } else if (key === "Escape") {
         a.reset();
+      } else if (key === "%") {
+        a.percentage();
       }
     };
 
@@ -191,7 +205,7 @@ function Calculator() {
       <div className="calc-buttons">
         <Button label="AC" onClick={reset} className="btn-special" />
         <Button label="+/-" onClick={toggleSign} className="btn-special" />
-        <Button label="%" className="btn-special" />
+        <Button label="%" onClick={percentage} className="btn-special" />
         <Button label="÷" onClick={() => selectOperator("÷")} className="btn-operator" />
 
         <Button label="7" onClick={() => inputDigit("7")} className="btn-number" />
